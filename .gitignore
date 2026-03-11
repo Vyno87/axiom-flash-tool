@@ -36,3 +36,13 @@ src-tauri/gen/
 # Placeholder loader binaries (real binaries should not be in source control)
 src-tauri/loaders/*.bin
 src-tauri/loaders/*.mbn
+
+# Developer scripts with potential sensitive info — use locally only
+src-tauri/check_supabase.py
+generate_license.py
+
+# Build error logs
+src-tauri/build_error.txt
+
+# Internal development notes (Antigravity agent brain)
+brain/
