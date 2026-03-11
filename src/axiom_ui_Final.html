@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axiom Tools Studio – Final UI v2.6.9 (Single Screen)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #05060a;
+      --bg-1: #0e1118;
+      --bg-2: #171b24;
+      --panel: #10141e;
+      --card: #141926;
+      --stroke: #222836;
+      --accent: #00b7ff;
+      --accent-2: #7cf2d4;
+      --warn: #ffb300;
+      --error: #ff5f52;
+      --text: #e3e8f0;
+      --muted: #8c95a5;
+      --success: #38d77a;
+      --purple: #c084fc;
+      --pink: #f472b6;
+      --shadow: 0 20px 70px rgba(0, 183, 255, 0.08);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    body {
+      background: radial-gradient(circle at 20% 20%, rgba(0,183,255,0.08), transparent 30%),
+                  radial-gradient(circle at 80% 0%, rgba(124,242,212,0.07), transparent 35%),
+                  var(--bg-0);
+      color: var(--text);
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      border-bottom: 1px solid var(--stroke);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .brand-badge {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(150deg, var(--accent), #0087ce);
+      display: grid; place-items: center;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--stroke);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill.license {
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,165,0,0.1));
+      border-color: #FFD700;
+      color: #FFD700;
+    }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--stroke);
+      background: var(--bg-2);
+      color: var(--text);
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 16px;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,183,255,0.1); }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      gap: 10px;
+      padding: 10px;
+      min-height: 0;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .panel-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--stroke);
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .scroll { 
+      overflow-y: auto; 
+      flex: 1;
+      min-height: 0;
+    }
+    .scroll::-webkit-scrollbar { width: 6px; }
+    .scroll::-webkit-scrollbar-track { background: var(--bg-0); }
+    .scroll::-webkit-scrollbar-thumb { background: var(--stroke); border-radius: 3px; }
+    .device-card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .device-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .device-card.selected { border-color: var(--accent); background: rgba(0,183,255,0.08); }
+    .badge {
+      padding: 3px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      color: #000;
+      font-weight: 600;
+    }
+    .b-mtk { background: var(--success); }
+    .b-qc { background: #ff9c33; }
+    .b-apple { background: #bfc5d5; }
+    .b-samsung { background: #1473e6; color: #fff; }
+    .b-spd { background: #e63c87; color: #fff; }
+    .b-hisi { background: #cc3333; color: #fff; }
+    .state-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(56,215,122,0.12);
+    }
+    .toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      margin: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,183,255,0.05));
+    }
+    .toggle-text { display: grid; gap: 2px; }
+    .toggle-title { font-size: 12px; font-weight: 600; color: var(--text); }
+    .toggle-desc { font-size: 10px; color: var(--muted); }
+    .switch {
+      width: 44px; height: 22px; border-radius: 11px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(135deg, var(--bg-2), var(--card));
+      position: relative; cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute; top: 2px; left: 3px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #fff;
+      transition: 0.2s ease;
+    }
+    .switch.active {
+      background: linear-gradient(135deg, var(--accent), #00d5ff);
+      border-color: transparent;
+    }
+    .switch.active::after { left: 23px; }
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--stroke);
+      flex-shrink: 0;
+    }
+    .tab {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    .tab.active { color: var(--accent); border-color: var(--accent); background: rgba(0,183,255,0.08); }
+    /* Content Area */
+    .content {
+      padding: 10px;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      align-content: start;
+      min-height: 0;
+      flex: 1;
+    }
+    .content.full-width { grid-template-columns: 1fr; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
+    .kv .label { color: var(--muted); }
+    .kv .val { color: var(--accent-2); font-weight: 500; }
+    .led { display: flex; gap: 6px; align-items: center; font-size: 11px; padding: 3px 0; }
+    .led .dot { width: 8px; height: 8px; border-radius: 50%; }
+    /* Boot Grid */
+    .boot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .boot-btn {
+      background: linear-gradient(150deg, var(--bg-2), var(--card));
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px 8px;
+      display: grid;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .boot-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      background: rgba(0,183,255,0.08);
+    }
+    .boot-icon { font-size: 20px; }
+    .boot-label { font-size: 10px; color: var(--muted); font-weight: 500; }
+    .safe-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--success), #00a65c);
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .safe-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56,215,122,0.3);
+    }
+    /* Operations */
+    .ops { display: grid; gap: 8px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    summary::marker { display: none; }
+    .op-grid {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .op {
+      border: 1px solid var(--stroke);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .op:hover { border-color: var(--accent); background: rgba(0,183,255,0.05); }
+    .op.selected { border-color: var(--accent); background: rgba(0,183,255,0.1); }
+    .op .box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      border: 2px solid var(--stroke);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+    }
+    .op.selected .box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    /* Action Buttons */
+    .action-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--stroke);
+      background: var(--bg-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 11px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #0087ce);
+      border: none;
+      color: #fff;
+    }
+    .btn.danger { border-color: var(--error); color: var(--error); }
+    .btn.secondary { border-color: var(--accent); color: var(--accent); }
+    .btn:hover { transform: translateY(-1px); }
+    /* Console */
+    .console { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+    .console-filters {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--stroke);
+      background: var(--bg-1);
+      flex-shrink: 0;
+    }
+    .chip {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--stroke);
+      font-size: 10px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,183,255,0.08);
+    }
+    .log {
+      padding: 8px 10px;
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 10px;
+      line-height: 1.6;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .log-row {
+      display: grid;
+      grid-template-columns: 65px 50px 1fr;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .log-time { color: #606975; white-space: nowrap; font-weight: 500; font-size: 9px; }
+    .log-level {
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 9px;
+      white-space: nowrap;
+    }
+    .log-info { background: rgba(0,183,255,0.14); color: #00d5ff; }
+    .log-ok { background: rgba(56,215,122,0.15); color: #38d77a; }
+    .log-warn { background: rgba(255,179,0,0.18); color: #ffb300; }
+    .log-err { background: rgba(255,95,82,0.18); color: #ff5f52; }
+    .log-debug { background: rgba(192,132,252,0.15); color: #c084fc; }
+    .log-message { white-space: pre-wrap; word-break: break-word; }
+    .msg-info { color: #93c5fd; }
+    .msg-success { color: #38d77a; font-weight: 600; }
+    .msg-warning { color: #ffb300; }
+    .msg-error { color: #ff5f52; font-weight: 600; }
+    .msg-debug { color: #c084fc; }
+    .msg-path { color: #fbbf24; }
+    .msg-device { color: #2dd4bf; }
+    .msg-operation { color: #f472b6; }
+    .msg-value { color: #7cf2d4; }
+    /* Footer */
+    footer {
+      height: 36px;
+      border-top: 1px solid var(--stroke);
+      background: var(--bg-1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .progress {
+      width: 140px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-2);
+      border: 1px solid var(--stroke);
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 32%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    /* Tab Content */
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; }
+    /* Flash Tab */
+    .partition-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .partition-table th {
+      text-align: left;
+      padding: 8px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--stroke);
+      font-size: 10px;
+    }
+    .partition-table td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .critical { color: var(--error); }
+    /* Brand Selector */
+    .brand-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .brand-card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .brand-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .brand-card.active { border-color: var(--accent); background: rgba(0,183,255,0.08); }
+    .brand-icon { font-size: 22px; margin-bottom: 6px; }
+    .brand-name { font-size: 11px; font-weight: 600; }
+    /* Forensics */
+    .forensic-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-value { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .stat-label { font-size: 9px; color: var(--muted); text-transform: uppercase; }
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .team-member {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #000;
+    }
+    .member-info { flex: 1; }
+    .member-name { font-size: 12px; font-weight: 600; }
+    .member-role { font-size: 10px; color: var(--muted); }
+    .member-status {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(56,215,122,0.15);
+      color: var(--success);
+    }
+    /* License Section */
+    .license-section {
+      background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,165,0,0.03));
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .license-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .license-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFD700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .license-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255,215,0,0.15);
+      border: 1px solid rgba(255,215,0,0.3);
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFD700;
+    }
+    .license-key-container {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .license-key-input {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--stroke);
+      background: var(--bg-2);
+      color: var(--text);
+      font-size: 11px;
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 1px;
+    }
+    .license-key-input:focus { outline: none; border-color: #FFD700; }
+    .license-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .license-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,215,0,0.15);
+    }
+    .license-feature {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .license-feature::before { content: "✓"; color: var(--success); font-weight: 700; }
+    .license-feature.inactive::before { content: "✗"; color: var(--error); }
+    .license-feature.inactive { color: var(--muted); opacity: 0.6; }
+    
+    /* ==================== USB/COM INFO PANELS (Unlock Tools Pro Style) ==================== */
+    .connection-panel {
+      border-top: 1px solid var(--stroke);
+      background: var(--bg-1);
+      flex-shrink: 0;
+    }
+    .connection-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--stroke);
+    }
+    .conn-tab {
+      padding: 8px 10px;
+      background: var(--bg-2);
+      cursor: pointer;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .conn-tab:hover { background: var(--bg-1); }
+    .conn-tab.active {
+      background: var(--card);
+      color: var(--accent);
+    }
+    .conn-tab .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .conn-tab.active .status-dot {
+      background: var(--success);
+      box-shadow: 0 0 6px rgba(56,215,122,0.6);
+    }
+    .conn-tab.usb.active .status-dot { background: var(--accent); box-shadow: 0 0 6px rgba(0,183,255,0.6); }
+    .conn-tab.com.active .status-dot { background: #ff9c33; box-shadow: 0 0 6px rgba(255,156,51,0.6); }
+    .conn-content {
+      display: none;
+      padding: 8px;
+      background: var(--card);
+    }
+    .conn-content.active { display: block; }
+    .conn-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+    .conn-info-table th {
+      text-align: left;
+      padding: 6px 8px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--stroke);
+      font-weight: 600;
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+    .conn-info-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .conn-info-table tr:hover {
+      background: rgba(0,183,255,0.05);
+    }
+    .conn-field {
+      color: var(--muted);
+      font-size: 9px;
+    }
+    .conn-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .conn-value.device { color: var(--accent); }
+    .conn-value.path { color: var(--warn); }
+    .conn-value.mode { color: var(--success); }
+    .no-connection {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .no-connection-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      opacity: 0.3;
+    }
+    /* Quick Status Bar */
+    .quick-status {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--stroke);
+      background: var(--bg-2);
+      flex-shrink: 0;
+    }
+    .quick-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      background: var(--card);
+      border-radius: 6px;
+      border: 1px solid var(--stroke);
+    }
+    .quick-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .quick-dot.active {
+      background: var(--success);
+      box-shadow: 0 0 6px rgba(56,215,122,0.6);
+    }
+    .quick-label {
+      font-size: 9px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .quick-value {
+      font-size: 10px;
+      color: var(--text);
+      font-weight: 600;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">AX</div>
+      <div>
+        <div style="font-weight: 700;">Axiom Tools Studio</div>
+        <div style="font-size: 10px; color: var(--muted);">v2.6.9</div>
+      </div>
+      <span class="pill">Enterprise</span>
+      <span class="pill license" id="licensePill">👑 FREE</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" title="Notifications">🔔</button>
+      <button class="icon-btn" title="Cloud Sync">☁️</button>
+      <button class="icon-btn" title="Settings">⚙</button>
+      <button class="icon-btn" title="Help">?</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT SIDEBAR - DEVICES -->
+    <section class="panel">
+      <div class="panel-header">
+        <span>📱 Devices</span>
+        <button class="icon-btn" style="width: auto; padding: 0 8px; font-size: 10px;">🔄 Scan</button>
+      </div>
+      <div class="scroll">
+        <div class="device-card selected" data-device="0">
+          <div class="state-dot"></div>
+          <div>
+            <div style="font-weight: 600; font-size: 11px;">Samsung J7 Pro</div>
+            <div style="color: var(--muted); font-size: 10px;">SM-J730F • Odin</div>
+          </div>
+          <span class="badge b-samsung">SAMSUNG</span>
+        </div>
+        <div class="device-card" data-device="1">
+          <div class="state-dot"></div>
+          <div>
+            <div style="font-weight: 600; font-size: 11px;">Xiaomi Redmi 9</div>
+            <div style="color: var(--muted); font-size: 10px;">M2004C3MG • BROM</div>
+          </div>
+          <span class="badge b-mtk">MTK</span>
+        </div>
+        <div class="device-card" data-device="2">
+          <div class="state-dot"></div>
+          <div>
+            <div style="font-weight: 600; font-size: 11px;">iPhone 11 Pro</div>
+            <div style="color: var(--muted); font-size: 10px;">A13 • DFU</div>
+          </div>
+          <span class="badge b-apple">APPLE</span>
+        </div>
+      </div>
+      <div style="padding: 8px; border-top: 1px solid var(--stroke);">
+        <div class="toggle">
+          <div class="toggle-text">
+            <span class="toggle-title">AUTO-PILOT</span>
+            <span class="toggle-desc">Zero-click loaders</span>
+          </div>
+          <button class="switch active"></button>
+        </div>
+        <div class="toggle">
+          <div class="toggle-text">
+            <span class="toggle-title">AUTH BYPASS</span>
+            <span class="toggle-desc">SLA/DAA exploit</span>
+          </div>
+          <button class="switch"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER PANEL - TABBED CONTENT -->
+    <section class="panel">
+      <div class="tabs">
+        <div class="tab active" data-tab="dashboard">Dashboard</div>
+        <div class="tab" data-tab="flash">Flash</div>
+        <div class="tab" data-tab="repair">Repair</div>
+        <div class="tab" data-tab="kitchen">Kitchen</div>
+        <div class="tab" data-tab="forensics">Forensics</div>
+        <div class="tab" data-tab="team">Team</div>
+      </div>
+
+      <!-- DASHBOARD TAB -->
+      <div class="content tab-content active" id="dashboard">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">⚡ ONE-CLICK BOOT</div>
+          <div class="boot-grid">
+            <div class="boot-btn" data-boot="edl">
+              <div class="boot-icon">🟥</div>
+              <div class="boot-label">EDL<br>Qualcomm</div>
+            </div>
+            <div class="boot-btn" data-boot="brom">
+              <div class="boot-icon">🟦</div>
+              <div class="boot-label">BROM<br>MediaTek</div>
+            </div>
+            <div class="boot-btn" data-boot="dfu">
+              <div class="boot-icon">🟢</div>
+              <div class="boot-label">DFU<br>Apple</div>
+            </div>
+            <div class="boot-btn" data-boot="download">
+              <div class="boot-icon">🟡</div>
+              <div class="boot-label">Download<br>Samsung</div>
+            </div>
+            <div class="boot-btn" data-boot="preloader">
+              <div class="boot-icon">🟣</div>
+              <div class="boot-label">Preloader<br>MTK DA</div>
+            </div>
+            <div class="boot-btn" data-boot="fdl">
+              <div class="boot-icon">🔷</div>
+              <div class="boot-label">FDL<br>Unisoc</div>
+            </div>
+          </div>
+          <button class="safe-btn">🛡️ SAFE BOOT (Recovery Only)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">SoC Info</div>
+          <div class="kv"><span class="label">Model</span><span class="val">MT6765</span></div>
+          <div class="kv"><span class="label">Vendor</span><span class="val">MediaTek</span></div>
+          <div class="kv"><span class="label">Protocol</span><span class="val">BROM</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Security</div>
+          <div class="led"><span class="dot" style="background: var(--success);"></span>BL: Unlocked</div>
+          <div class="led"><span class="dot" style="background: var(--success);"></span>AVB: Disabled</div>
+          <div class="led"><span class="dot" style="background: var(--error);"></span>Fuses: Intact</div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">⚙️ Operations</div>
+          <div class="ops">
+            <details open>
+              <summary>🔓 FRP / Account</summary>
+              <div class="op-grid">
+                <div class="op selected"><div class="box">✓</div><span>Google FRP</span></div>
+                <div class="op"><div class="box"></div><span>Mi Account</span></div>
+                <div class="op"><div class="box"></div><span>Samsung Acc</span></div>
+                <div class="op"><div class="box"></div><span>Huawei ID</span></div>
+              </div>
+            </details>
+            <details>
+              <summary>💾 Firmware</summary>
+              <div class="op-grid">
+                <div class="op"><div class="box"></div><span>Flash</span></div>
+                <div class="op"><div class="box"></div><span>Read</span></div>
+                <div class="op"><div class="box"></div><span>Factory Reset</span></div>
+                <div class="op"><div class="box"></div><span>Format Data</span></div>
+              </div>
+            </details>
+            <details>
+              <summary>🔧 Repair</summary>
+              <div class="op-grid">
+                <div class="op"><div class="box"></div><span>IMEI Repair</span></div>
+                <div class="op"><div class="box"></div><span>NVRAM Backup</span></div>
+                <div class="op"><div class="box"></div><span>NVRAM Restore</span></div>
+                <div class="op"><div class="box"></div><span>Network Unlock</span></div>
+              </div>
+            </details>
+          </div>
+          <div class="action-bar">
+            <button class="btn primary" id="startOp">▶ START</button>
+            <button class="btn secondary" id="resetOp">🔄 RESET</button>
+            <button class="btn danger" id="stopOp">⏹ STOP</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASH TAB -->
+      <div class="content tab-content" id="flash">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">💾 FLASH OPERATIONS</div>
+          <table class="partition-table">
+            <thead>
+              <tr>
+                <th width="30"><input type="checkbox" id="selectAll"></th>
+                <th>Partition</th>
+                <th>Size</th>
+                <th>Type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="part-check" checked></td>
+                <td class="critical">preloader</td>
+                <td>256 KB</td>
+                <td>Critical</td>
+                <td style="color: var(--warn);">⚠️ Risk</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="part-check" checked></td>
+                <td>boot</td>
+                <td>32 MB</td>
+                <td>System</td>
+                <td style="color: var(--success);">✓ OK</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="part-check" checked></td>
+                <td>recovery</td>
+                <td>32 MB</td>
+                <td>System</td>
+                <td style="color: var(--success);">✓ OK</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="part-check" checked></td>
+                <td>system</td>
+                <td>3.2 GB</td>
+                <td>System</td>
+                <td style="color: var(--success);">✓ OK</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="part-check"></td>
+                <td>userdata</td>
+                <td>28.4 GB</td>
+                <td>Data</td>
+                <td style="color: var(--muted);">─ Skip</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="part-check"></td>
+                <td class="critical">nvram</td>
+                <td>5 MB</td>
+                <td>Critical</td>
+                <td style="color: var(--error);">✗ Danger</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="action-bar" style="margin-top: 10px;">
+            <button class="btn primary">💾 FLASH</button>
+            <button class="btn secondary">📤 READ</button>
+            <button class="btn danger">❌ ERASE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPAIR TAB -->
+      <div class="content tab-content" id="repair">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">🔧 REPAIR & UNLOCK</div>
+          <div class="brand-selector">
+            <div class="brand-card active" data-brand="mtk">
+              <div class="brand-icon">🔵</div>
+              <div class="brand-name">MediaTek</div>
+            </div>
+            <div class="brand-card" data-brand="qc">
+              <div class="brand-icon">🟠</div>
+              <div class="brand-name">Qualcomm</div>
+            </div>
+            <div class="brand-card" data-brand="samsung">
+              <div class="brand-icon">🔷</div>
+              <div class="brand-name">Samsung</div>
+            </div>
+            <div class="brand-card" data-brand="xiaomi">
+              <div class="brand-icon">🔴</div>
+              <div class="brand-name">Xiaomi</div>
+            </div>
+            <div class="brand-card" data-brand="huawei">
+              <div class="brand-icon">🔴</div>
+              <div class="brand-name">Huawei</div>
+            </div>
+            <div class="brand-card" data-brand="spd">
+              <div class="brand-icon">🟣</div>
+              <div class="brand-name">Unisoc</div>
+            </div>
+            <div class="brand-card" data-brand="apple">
+              <div class="brand-icon">⚪</div>
+              <div class="brand-name">Apple</div>
+            </div>
+            <div class="brand-card" data-brand="other">
+              <div class="brand-icon">⚙️</div>
+              <div class="brand-name">Other</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">🔓 MTK OPERATIONS</div>
+          <div class="op-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="op"><div class="box"></div><span>Bypass SLA/DAA</span></div>
+            <div class="op"><div class="box"></div><span>Mi Account Reset</span></div>
+            <div class="op"><div class="box"></div><span>Samsung FRP</span></div>
+            <div class="op"><div class="box"></div><span>Unlock (Keep Data)</span></div>
+            <div class="op"><div class="box"></div><span>Factory Reset</span></div>
+            <div class="op"><div class="box"></div><span>RPMB Management</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KITCHEN TAB -->
+      <div class="content tab-content" id="kitchen">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">🍳 FIRMWARE KITCHEN</div>
+          <div style="display: grid; gap: 8px;">
+            <div class="input-row" style="display: grid; grid-template-columns: 1fr auto; gap: 8px;">
+              <input type="text" class="input-field" placeholder="Firmware path (.OFP, .PAC)" style="padding: 8px; border-radius: 6px; border: 1px solid var(--stroke); background: var(--bg-2); color: var(--text);">
+              <button class="btn secondary">📂 Browse</button>
+            </div>
+            <div class="action-bar">
+              <button class="btn primary">🔓 EXTRACT</button>
+              <button class="btn secondary">🔍 ANALYZE</button>
+              <button class="btn danger">🗑️ CLEAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORENSICS TAB -->
+      <div class="content tab-content" id="forensics">
+        <div class="forensic-stats">
+          <div class="stat-card">
+            <div class="stat-value">2,847</div>
+            <div class="stat-label">Patterns</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">156</div>
+            <div class="stat-label">Files</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">98.3%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+        </div>
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">🔍 FORENSIC SCAN</div>
+          <div class="action-bar">
+            <button class="btn primary">▶ START CARVING</button>
+            <button class="btn secondary">🔍 SEARCH</button>
+            <button class="btn danger">🗑️ CLEAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEAM TAB -->
+      <div class="content tab-content" id="team">
+        <div class="license-section">
+          <div class="license-header">
+            <div class="license-title">👑 License</div>
+            <span class="license-badge" id="teamLicenseBadge">FREE</span>
+          </div>
+          <div class="license-key-container">
+            <input type="text" class="license-key-input" placeholder="AXIOM-XXXX-XXXX-XXXX-XXXX" id="teamLicenseKey" maxlength="29">
+            <button class="btn primary" id="activateTeamLicense">🔓 Activate</button>
+          </div>
+          <div class="license-actions">
+            <button class="btn secondary" id="checkLicense">✓ Check</button>
+            <button class="btn" id="purchaseTeamLicense">💳 Purchase</button>
+          </div>
+          <div class="license-features">
+            <div class="license-feature" id="feat_protocols">All Protocols</div>
+            <div class="license-feature" id="feat_operations">Unlimited Ops</div>
+            <div class="license-feature" id="feat_cloud">Cloud Sync</div>
+            <div class="license-feature" id="feat_support">Priority Support</div>
+            <div class="license-feature inactive" id="feat_enterprise">Enterprise</div>
+            <div class="license-feature inactive" id="feat_updates">Lifetime Updates</div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">👥 Team</div>
+          <div class="team-grid">
+            <div class="team-member">
+              <div class="avatar">A</div>
+              <div class="member-info">
+                <div class="member-name">Admin</div>
+                <div class="member-role">Administrator</div>
+              </div>
+              <span class="member-status">Online</span>
+            </div>
+            <div class="team-member">
+              <div class="avatar" style="background: linear-gradient(135deg, #ff9c33, #ff6b33);">T</div>
+              <div class="member-info">
+                <div class="member-name">Tech 1</div>
+                <div class="member-role">Technician</div>
+              </div>
+              <span class="member-status">Online</span>
+            </div>
+            <div class="team-member">
+              <div class="avatar" style="background: linear-gradient(135deg, #38d77a, #00a65c);">T</div>
+              <div class="member-info">
+                <div class="member-name">Tech 2</div>
+                <div class="member-role">Technician</div>
+              </div>
+              <span class="member-status" style="background: rgba(140,149,165,0.15); color: var(--muted);">Offline</span>
+            </div>
+            <div class="team-member">
+              <div class="avatar" style="background: linear-gradient(135deg, #e63c87, #c73c70);">V</div>
+              <div class="member-info">
+                <div class="member-name">Viewer</div>
+                <div class="member-role">Viewer</div>
+              </div>
+              <span class="member-status">Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT CONSOLE + USB/COM INFO -->
+    <section class="panel console">
+      <div class="panel-header">
+        <span>📊 Console</span>
+        <span style="color: var(--muted); font-size: 10px;">LIVE</span>
+      </div>
+      <div class="console-filters">
+        <span class="chip active">All</span>
+        <span class="chip">Info</span>
+        <span class="chip">OK</span>
+        <span class="chip">Warn</span>
+        <span class="chip">Error</span>
+      </div>
+      
+      <!-- Quick Status Bar -->
+      <div class="quick-status">
+        <div class="quick-stat">
+          <div class="quick-dot active" id="usbQuickDot"></div>
+          <span class="quick-label">USB</span>
+          <span class="quick-value" id="usbQuickValue">3</span>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-dot active" id="comQuickDot"></div>
+          <span class="quick-label">COM</span>
+          <span class="quick-value" id="comQuickValue">3,5</span>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-dot" id="adbQuickDot"></div>
+          <span class="quick-label">ADB</span>
+          <span class="quick-value">─</span>
+        </div>
+        <div class="quick-stat">
+          <div class="quick-dot" id="fbQuickDot"></div>
+          <span class="quick-label">FB</span>
+          <span class="quick-value">─</span>
+        </div>
+      </div>
+      
+      <div class="log scroll" id="consoleLog">
+        <div class="log-row">
+          <span class="log-time">10:23:45</span>
+          <span class="log-level log-info">INFO</span>
+          <span class="log-message"><span class="msg-info">Init Axiom Tools v2.6.9...</span></span>
+        </div>
+        <div class="log-row">
+          <span class="log-time">10:23:47</span>
+          <span class="log-level log-ok">OK</span>
+          <span class="log-message"><span class="msg-success">✓ Plugins:</span> <span class="msg-value">MTK/QC/SPD/Samsung/Apple</span></span>
+        </div>
+        <div class="log-row">
+          <span class="log-time">10:23:49</span>
+          <span class="log-level log-ok">OK</span>
+          <span class="log-message"><span class="msg-success">✓ Device:</span> <span class="msg-device">Samsung J7 Pro (Odin)</span></span>
+        </div>
+        <div class="log-row">
+          <span class="log-time">10:23:50</span>
+          <span class="log-level log-ok">OK</span>
+          <span class="log-message"><span class="msg-success">✓ Device:</span> <span class="msg-device">Xiaomi Redmi 9 (BROM)</span></span>
+        </div>
+        <div class="log-row">
+          <span class="log-time">10:23:52</span>
+          <span class="log-level log-debug">DEBUG</span>
+          <span class="log-message"><span class="msg-debug">[USB] Bus 1, Addr 5: Samsung - ODIN</span></span>
+        </div>
+        <div class="log-row">
+          <span class="log-time">10:23:53</span>
+          <span class="log-level log-debug">DEBUG</span>
+          <span class="log-message"><span class="msg-debug">[COM] COM3: MediaTek BROM</span></span>
+        </div>
+      </div>
+      
+      <!-- USB/COM INFO PANELS (Unlock Tools Pro Style) -->
+      <div class="connection-panel">
+        <div class="connection-tabs">
+          <div class="conn-tab usb active" data-conn="usb">
+            <div class="status-dot"></div>
+            <span>USB</span>
+          </div>
+          <div class="conn-tab com" data-conn="com">
+            <div class="status-dot"></div>
+            <span>COM</span>
+          </div>
+        </div>
+        
+        <!-- USB INFO TABLE -->
+        <div class="conn-content active" id="usbContent">
+          <table class="conn-info-table">
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>VID:PID</th>
+                <th>Mode</th>
+                <th>Interface</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="conn-field">Samsung J7 Pro</div>
+                  <div class="conn-value device">SM-J730F</div>
+                </td>
+                <td>
+                  <div class="conn-value path">04E8:685D</div>
+                </td>
+                <td>
+                  <div class="conn-value mode">ODIN</div>
+                </td>
+                <td>
+                  <div class="conn-value">Interface 0</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="conn-field">Xiaomi Redmi 9</div>
+                  <div class="conn-value device">M2004C3MG</div>
+                </td>
+                <td>
+                  <div class="conn-value path">0E8D:0003</div>
+                </td>
+                <td>
+                  <div class="conn-value mode">BROM</div>
+                </td>
+                <td>
+                  <div class="conn-value">Interface 0</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="conn-field">iPhone 11 Pro</div>
+                  <div class="conn-value device">A13</div>
+                </td>
+                <td>
+                  <div class="conn-value path">05AC:12A8</div>
+                </td>
+                <td>
+                  <div class="conn-value mode">DFU</div>
+                </td>
+                <td>
+                  <div class="conn-value">Interface 0</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- COM INFO TABLE -->
+        <div class="conn-content" id="comContent">
+          <table class="conn-info-table">
+            <thead>
+              <tr>
+                <th>Port</th>
+                <th>Device</th>
+                <th>Type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="conn-value path">COM3</div>
+                </td>
+                <td>
+                  <div class="conn-field">MediaTek USB Port</div>
+                  <div class="conn-value device">BROM Mode</div>
+                </td>
+                <td>
+                  <div class="conn-value">USB Serial</div>
+                </td>
+                <td>
+                  <div class="conn-value mode">Active</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="conn-value path">COM5</div>
+                </td>
+                <td>
+                  <div class="conn-field">Qualcomm HS-USB</div>
+                  <div class="conn-value device">Diag Port</div>
+                </td>
+                <td>
+                  <div class="conn-value">USB Serial</div>
+                </td>
+                <td>
+                  <div class="conn-value mode">Active</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <span style="display: flex; align-items: center; gap: 4px;">
+        <span class="state-dot" style="width: 6px; height: 6px; box-shadow: none;"></span>
+        Ready
+      </span>
+      <span>⏱️ 0.0s</span>
+      <span>📦 1 selected</span>
+    </div>
+    <div style="display: flex; gap: 6px; align-items: center;">
+      <span>Progress</span>
+      <div class="progress"><span></span></div>
+      <span>32%</span>
+    </div>
+  </footer>
+
+  <script>
+    // Tab Switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Device Selection
+    document.querySelectorAll('.device-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.device-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+      });
+    });
+
+    // Toggle Switches
+    document.querySelectorAll('.switch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        sw.classList.toggle('active');
+      });
+    });
+
+    // Boot Buttons
+    document.querySelectorAll('.boot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bootType = btn.dataset.boot;
+        alert(`Force ${bootType.toUpperCase()} boot...`);
+      });
+    });
+
+    // Safe Boot
+    document.querySelector('.safe-btn')?.addEventListener('click', () => {
+      alert('SAFE BOOT (Recovery only)');
+    });
+
+    // Operations
+    document.querySelectorAll('.op').forEach(op => {
+      op.addEventListener('click', () => {
+        op.classList.toggle('selected');
+      });
+    });
+
+    // Brand Selection
+    document.querySelectorAll('.brand-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.brand-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+
+    // Start/Reset/Stop
+    document.getElementById('startOp')?.addEventListener('click', () => {
+      alert('START OPERATION');
+    });
+    document.getElementById('resetOp')?.addEventListener('click', () => {
+      alert('RESET');
+    });
+    document.getElementById('stopOp')?.addEventListener('click', () => {
+      alert('STOP');
+    });
+
+    // Console Filter
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+
+    // Connection Tabs (USB/COM)
+    document.querySelectorAll('.conn-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.conn-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.conn-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.conn + 'Content').classList.add('active');
+      });
+    });
+
+    // License Activation
+    document.getElementById('activateTeamLicense')?.addEventListener('click', () => {
+      const key = document.getElementById('teamLicenseKey').value;
+      if (key && key.length >= 20) {
+        document.getElementById('teamLicenseBadge').textContent = 'PRO';
+        document.getElementById('teamLicenseBadge').style.background = 'linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.1))';
+        document.getElementById('teamLicenseBadge').style.color = '#FFD700';
+        document.getElementById('licensePill').textContent = '👑 PRO';
+        document.querySelectorAll('.license-feature.inactive').forEach(el => el.classList.remove('inactive'));
+        alert('✓ License Activated! PRO tier unlocked.');
+      } else {
+        alert('⚠️ Invalid License Key');
+      }
+    });
+
+    // License key auto-format
+    document.getElementById('teamLicenseKey')?.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/[^A-Z0-9]/gi, '').toUpperCase();
+      let formatted = '';
+      for (let i = 0; i < value.length && i < 24; i++) {
+        if (i > 0 && i % 4 === 0) formatted += '-';
+        formatted += value[i];
+      }
+      e.target.value = formatted;
+    });
+
+    // Select All Checkbox
+    document.getElementById('selectAll')?.addEventListener('change', (e) => {
+      document.querySelectorAll('.part-check').forEach(cb => {
+        cb.checked = e.target.checked;
+      });
+    });
+
+    // Simulate Connection Updates
+    setInterval(() => {
+      const usbCount = Math.floor(Math.random() * 2) + 2;
+      document.getElementById('usbQuickValue').textContent = usbCount;
+      const comPorts = ['3,5', '3', '5'];
+      document.getElementById('comQuickValue').textContent = comPorts[Math.floor(Math.random() * comPorts.length)];
+    }, 5000);
+  </script>
+</body>
+</html>

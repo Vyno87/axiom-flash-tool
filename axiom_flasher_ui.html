@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXIOM Flasher Tool - Premium Desktop Edition</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --danger-gradient: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f1a;
+            --card-bg: rgba(22, 33, 62, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            background-image: 
+                radial-gradient(ellipse at top left, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at center, rgba(79, 172, 254, 0.05) 0%, transparent 70%);
+            color: var(--text-primary);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideInLeft 0.6s ease;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-icon i {
+            position: relative;
+            z-index: 1;
+            animation: boltPulse 1.5s infinite;
+        }
+
+        @keyframes boltPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #fff); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 15px #4facfe); }
+        }
+
+        .logo-text h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(180deg, #fff 0%, #e0e0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text span {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-center {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .license-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .license-info:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.03);
+        }
+
+        .license-badge {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            animation: badgeGlow 2s infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .status-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ff4757;
+            animation: pulse-red 2s infinite;
+            box-shadow: 0 0 12px #ff4757;
+        }
+
+        .status-indicator.connected {
+            background: #2ed573;
+            animation: pulse-green 2s infinite;
+            box-shadow: 0 0 12px #2ed573;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; box-shadow: 0 0 12px #ff4757; }
+            50% { opacity: 0.4; box-shadow: 0 0 4px #ff4757; }
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; box-shadow: 0 0 12px #2ed573; }
+            50% { opacity: 0.4; box-shadow: 0 0 4px #2ed573; }
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            animation: slideInRight 0.6s ease;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.03);
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--secondary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 10px rgba(240, 147, 251, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-status {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .user-status i {
+            color: #ffd700;
+            font-size: 0.7rem;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 15px;
+            padding: 15px;
+            height: calc(100vh - 75px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow: hidden;
+            animation: fadeInLeft 0.7s ease 0.2s both;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .sidebar-title {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-title i {
+            color: var(--accent-blue);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .brand-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-tab {
+            flex: 1;
+            min-width: 60px;
+            padding: 8px 5px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .brand-tab i {
+            font-size: 1.1rem;
+        }
+
+        .brand-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .brand-tab.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .brand-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .brand-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .brand-item:hover::before {
+            left: 100%;
+        }
+
+        .brand-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(8px);
+            border-color: var(--accent-blue);
+        }
+
+        .brand-item.active {
+            background: var(--primary-gradient);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.5);
+            transform: translateX(5px);
+        }
+
+        .brand-item i {
+            font-size: 1.3rem;
+            width: 28px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-item:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .brand-item.active i {
+            transform: scale(1.1);
+        }
+
+        .brand-item span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .model-count {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Center Content */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow: hidden;
+        }
+
+        /* Device Info */
+        .device-info {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            animation: fadeIn 0.7s ease 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-card {
+            background: var(--glass-bg);
+            padding: 15px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .info-card i {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            animation: iconBounce 2s infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .info-card .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card .value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Function Tabs */
+        .function-area {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.7s ease 0.4s both;
+            overflow: hidden;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .tab-btn {
+            padding: 11px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .tab-btn:hover::before {
+            width: 100%;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .tab-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .tab-btn:hover i {
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Function Groups */
+        .function-group {
+            margin-bottom: 22px;
+            animation: fadeIn 0.5s ease both;
+        }
+
+        .function-group:nth-child(1) { animation-delay: 0.1s; }
+        .function-group:nth-child(2) { animation-delay: 0.15s; }
+        .function-group:nth-child(3) { animation-delay: 0.2s; }
+        .function-group:nth-child(4) { animation-delay: 0.25s; }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--glass-border);
+        }
+
+        .group-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .group-icon.flash { background: var(--warning-gradient); color: #1a1a2e; }
+        .group-icon.unlock { background: var(--success-gradient); color: #1a1a2e; }
+        .group-icon.frp { background: var(--info-gradient); color: #1a1a2e; }
+        .group-icon.repair { background: var(--primary-gradient); }
+        .group-icon.read { background: var(--accent-gradient); color: #1a1a2e; }
+        .group-icon.advanced { background: var(--secondary-gradient); }
+
+        .group-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 14px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+            border-radius: 50%;
+        }
+
+        .action-btn:hover::after {
+            width: 200px;
+            height: 200px;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-blue);
+        }
+
+        .action-btn:active {
+            transform: translateY(-2px) scale(1);
+        }
+
+        .action-btn.primary {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+
+        .action-btn.primary:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .action-btn.success {
+            background: var(--success-gradient);
+            border-color: transparent;
+            color: #0f0f1a;
+        }
+
+        .action-btn.success:hover {
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.5);
+        }
+
+        .action-btn.warning {
+            background: var(--warning-gradient);
+            border-color: transparent;
+            color: #0f0f1a;
+        }
+
+        .action-btn.warning:hover {
+            box-shadow: 0 8px 25px rgba(250, 112, 154, 0.5);
+        }
+
+        .action-btn.danger {
+            background: var(--danger-gradient);
+            border-color: transparent;
+        }
+
+        .action-btn.danger:hover {
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.5);
+        }
+
+        .action-btn.info {
+            background: var(--info-gradient);
+            border-color: transparent;
+            color: #0f0f1a;
+        }
+
+        .action-btn.info:hover {
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+        }
+
+        .action-btn i {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-btn:hover i {
+            transform: scale(1.25) rotate(-8deg);
+        }
+
+        .action-btn span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            animation: fadeInRight 0.7s ease 0.5s both;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .quick-actions h3 {
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .quick-actions h3 i {
+            color: var(--accent-orange);
+            animation: flash 1.2s infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.15); }
+        }
+
+        .quick-btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .quick-btn {
+            padding: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .quick-btn:hover::before {
+            left: 100%;
+        }
+
+        .quick-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .quick-btn.primary {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+
+        .quick-btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .quick-btn:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Progress */
+        .progress-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            animation: fadeInRight 0.7s ease 0.6s both;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-title {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-percent {
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            height: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+
+        .progress-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-status {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: center;
+            min-height: 20px;
+        }
+
+        /* Console */
+        .console-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInRight 0.7s ease 0.7s both;
+            overflow: hidden;
+        }
+
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .console-title {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .console-title i {
+            color: var(--accent-green);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .console-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .console-btn {
+            padding: 6px 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .console-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .console-output {
+            background: rgba(13, 17, 23, 0.8);
+            border-radius: 10px;
+            padding: 12px;
+            flex: 1;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            border: 1px solid var(--glass-border);
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            animation: slideInLog 0.3s ease;
+        }
+
+        @keyframes slideInLog {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .log-entry.info { color: #58a6ff; }
+        .log-entry.success { color: #3fb950; }
+        .log-entry.warning { color: #d29922; }
+        .log-entry.error { color: #f85149; }
+        .log-entry.system { color: #a371f7; }
+
+        .log-time {
+            color: #8b949e;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+
+        /* Bottom Info Bar */
+        .bottom-info {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 12px 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeInUp 0.7s ease 0.8s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bottom-info-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .info-item i {
+            color: var(--accent-blue);
+        }
+
+        .bottom-info-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .info-badge {
+            padding: 5px 12px;
+            background: var(--glass-bg);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--glass-border);
+        }
+
+        .info-badge.green {
+            background: var(--success-gradient);
+            color: #0f0f1a;
+            border-color: transparent;
+        }
+
+        .info-badge.orange {
+            background: var(--warning-gradient);
+            color: #0f0f1a;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="logo-text">
+                <h1>AXIOM FLASHER</h1>
+                <span>Professional Multi-Brand Tool</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="license-info">
+                <span class="license-badge">LIFETIME</span>
+                <span style="font-size: 0.85rem;">v3.5.2 Build 2026</span>
+            </div>
+            <div class="connection-status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">No Device Connected</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" title="Settings"><i class="fas fa-cog"></i></button>
+            <button class="header-btn" title="Help"><i class="fas fa-question"></i></button>
+            <button class="header-btn" title="Updates"><i class="fas fa-download"></i></button>
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-status"><i class="fas fa-crown"></i> Premium License</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar - Brand Selection -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-title"><i class="fas fa-mobile-alt"></i> Brands</span>
+            </div>
+            
+            <div class="brand-tabs">
+                <div class="brand-tab active" data-category="all">
+                    <i class="fas fa-th-large"></i>
+                    <span>All</span>
+                </div>
+                <div class="brand-tab" data-category="chinese">
+                    <i class="fas fa-flag"></i>
+                    <span>Chinese</span>
+                </div>
+                <div class="brand-tab" data-category="indian">
+                    <i class="fas fa-globe"></i>
+                    <span>Indian</span>
+                </div>
+                <div class="brand-tab" data-category="cpu">
+                    <i class="fas fa-microchip"></i>
+                    <span>By CPU</span>
+                </div>
+            </div>
+            
+            <div class="brand-list" id="brandList">
+                <div class="brand-item active">
+                    <i class="fab fa-xiaomi" style="color: #ff6900;"></i>
+                    <span>Xiaomi / Redmi / POCO</span>
+                    <span class="model-count">2847</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fab fa-android" style="color: #4CAF50;"></i>
+                    <span>Samsung</span>
+                    <span class="model-count">3521</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #2196F3;"></i>
+                    <span>Oppo</span>
+                    <span class="model-count">1256</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #00BCD4;"></i>
+                    <span>Realme</span>
+                    <span class="model-count">487</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #3F51B5;"></i>
+                    <span>Vivo</span>
+                    <span class="model-count">892</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #E91E63;"></i>
+                    <span>iQOO</span>
+                    <span class="model-count">156</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-microchip" style="color: #9C27B0;"></i>
+                    <span>MediaTek (All)</span>
+                    <span class="model-count">4521</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-microchip" style="color: #FF5722;"></i>
+                    <span>Qualcomm (All)</span>
+                    <span class="model-count">5234</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fab fa-huawei" style="color: #FF0000;"></i>
+                    <span>Huawei</span>
+                    <span class="model-count">1847</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #4CAF50;"></i>
+                    <span>Honor</span>
+                    <span class="model-count">654</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #795548;"></i>
+                    <span>Infinix</span>
+                    <span class="model-count">312</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #607D8B;"></i>
+                    <span>Tecno</span>
+                    <span class="model-count">298</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #9E9E9E;"></i>
+                    <span>Itel</span>
+                    <span class="model-count">145</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #3F51B5;"></i>
+                    <span>Nokia</span>
+                    <span class="model-count">423</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #F44336;"></i>
+                    <span>Motorola</span>
+                    <span class="model-count">567</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #00BCD4;"></i>
+                    <span>OnePlus</span>
+                    <span class="model-count">189</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                    <span>Google Pixel</span>
+                    <span class="model-count">67</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #FF9800;"></i>
+                    <span>Asus / ROG</span>
+                    <span class="model-count">98</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #E91E63;"></i>
+                    <span>Lenovo</span>
+                    <span class="model-count">234</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #9C27B0;"></i>
+                    <span>ZTE</span>
+                    <span class="model-count">178</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #2196F3;"></i>
+                    <span>TCL / Alcatel</span>
+                    <span class="model-count">267</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #FF5722;"></i>
+                    <span>Blackview</span>
+                    <span class="model-count">89</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                    <span>Ulefone</span>
+                    <span class="model-count">76</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #607D8B;"></i>
+                    <span>Doogee</span>
+                    <span class="model-count">82</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #FF9800;"></i>
+                    <span>Cubot</span>
+                    <span class="model-count">54</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #E91E63;"></i>
+                    <span>Oukitel</span>
+                    <span class="model-count">47</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #3F51B5;"></i>
+                    <span>Umidigi</span>
+                    <span class="model-count">63</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #00BCD4;"></i>
+                    <span>Elephone</span>
+                    <span class="model-count">41</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #F44336;"></i>
+                    <span>LeEco / LeTV</span>
+                    <span class="model-count">38</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #9C27B0;"></i>
+                    <span>Meizu</span>
+                    <span class="model-count">156</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #FF5722;"></i>
+                    <span>Coolpad</span>
+                    <span class="model-count">89</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                    <span>Gionee</span>
+                    <span class="model-count">124</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #2196F3;"></i>
+                    <span>Sharp / Aquos</span>
+                    <span class="model-count">67</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #FF9800;"></i>
+                    <span>Sony Xperia</span>
+                    <span class="model-count">145</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #E91E63;"></i>
+                    <span>LG</span>
+                    <span class="model-count">234</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #607D8B;"></i>
+                    <span>HTC</span>
+                    <span class="model-count">189</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile" style="color: #3F51B5;"></i>
+                    <span>Spreadtrum / Unisoc</span>
+                    <span class="model-count">876</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-phone" style="color: #00BCD4;"></i>
+                    <span>Amazon Fire</span>
+                    <span class="model-count">34</span>
+                </div>
+                <div class="brand-item">
+                    <i class="fas fa-mobile-alt" style="color: #F44336;"></i>
+                    <span>Tablet (All)</span>
+                    <span class="model-count">1234</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Content Area -->
+        <main class="content-area">
+            <!-- Device Info Cards -->
+            <div class="device-info">
+                <div class="info-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div class="label">Model</div>
+                    <div class="value" id="deviceModel">Not Connected</div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-microchip"></i>
+                    <div class="label">CPU</div>
+                    <div class="value" id="processor">-</div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-memory"></i>
+                    <div class="label">RAM</div>
+                    <div class="value" id="memory">-</div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-hdd"></i>
+                    <div class="label">ROM</div>
+                    <div class="value" id="storage">-</div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-battery-full"></i>
+                    <div class="label">Battery</div>
+                    <div class="value" id="battery">-</div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-plug"></i>
+                    <div class="label">Mode</div>
+                    <div class="value" id="connectMode">-</div>
+                </div>
+            </div>
+
+            <!-- Function Area -->
+            <div class="function-area">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="flash">
+                        <i class="fas fa-bolt"></i> Flash
+                    </button>
+                    <button class="tab-btn" data-tab="unlock">
+                        <i class="fas fa-unlock-alt"></i> Unlock
+                    </button>
+                    <button class="tab-btn" data-tab="frp">
+                        <i class="fas fa-key"></i> FRP / Lock
+                    </button>
+                    <button class="tab-btn" data-tab="repair">
+                        <i class="fas fa-wrench"></i> Repair
+                    </button>
+                    <button class="tab-btn" data-tab="read">
+                        <i class="fas fa-database"></i> Read / Write
+                    </button>
+                    <button class="tab-btn" data-tab="advanced">
+                        <i class="fas fa-cogs"></i> Advanced
+                    </button>
+                    <button class="tab-btn" data-tab="tools">
+                        <i class="fas fa-toolbox"></i> Tools
+                    </button>
+                </div>
+
+                <!-- Flash Tab -->
+                <div class="tab-content active" id="flash">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon flash"><i class="fas fa-download"></i></div>
+                            <h3>Firmware Flashing</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-folder-open"></i>
+                                <span>Load Firmware</span>
+                            </button>
+                            <button class="action-btn primary">
+                                <i class="fas fa-play"></i>
+                                <span>Flash / Write</span>
+                            </button>
+                            <button class="action-btn info">
+                                <i class="fas fa-cloud-download-alt"></i>
+                                <span>Download & Flash</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-sync"></i>
+                                <span>Upgrade Download</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-redo"></i>
+                                <span>Recovery Mode</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-forward"></i>
+                                <span>Fastboot Mode</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-microchip"></i>
+                                <span>EDL / 9008 Mode</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Format All + Download</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-eraser"></i>
+                                <span>Erase FRP / Factory Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon flash"><i class="fas fa-layer-group"></i></div>
+                            <h3>Partition Flash</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Boot.img</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Recovery</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash System</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Vendor</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Cache</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Data</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Persist</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Metadata</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Cust</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Preloader</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Uboot</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Logo</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Splash</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash Modem</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash DSP</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-hdd"></i>
+                                <span>Flash All (Except Data)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unlock Tab -->
+                <div class="tab-content" id="unlock">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon unlock"><i class="fas fa-unlock"></i></div>
+                            <h3>Bootloader Unlock</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Check BL Status</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-lock-open"></i>
+                                <span>Unlock Bootloader</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-lock"></i>
+                                <span>Relock Bootloader</span>
+                            </button>
+                            <button class="action-btn info">
+                                <i class="fas fa-key"></i>
+                                <span>Get Unlock Code</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-microchip"></i>
+                                <span>EDL Unlock (Auth)</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>MI Account Unlock</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Force Unlock (Risk)</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Read Bind Info</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon unlock"><i class="fas fa-signal"></i></div>
+                            <h3>Network / SIM Unlock</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-search"></i>
+                                <span>Read Network Lock</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-unlock-alt"></i>
+                                <span>Direct Unlock</span>
+                            </button>
+                            <button class="action-btn info">
+                                <i class="fas fa-calculator"></i>
+                                <span>Calculate Unlock Code</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-globe"></i>
+                                <span>Regional Unlock</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-sim-card"></i>
+                                <span>SIM Network Unlock</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Remove Network Lock</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon unlock"><i class="fas fa-user-shield"></i></div>
+                            <h3>Account Lock Removal</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fab fa-google"></i>
+                                <span>Remove Google Account</span>
+                            </button>
+                            <button class="action-btn primary">
+                                <i class="fas fa-mi"></i>
+                                <span>Remove Mi Account</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fab fa-samsung"></i>
+                                <span>Remove Samsung Account</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Remove Oppo Account</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-mobile"></i>
+                                <span>Remove Vivo Account</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fab fa-huawei"></i>
+                                <span>Remove Huawei ID</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRP Tab -->
+                <div class="tab-content" id="frp">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon frp"><i class="fas fa-key"></i></div>
+                            <h3>FRP Bypass (Google Lock)</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-magic"></i>
+                                <span>Auto FRP Bypass</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fab fa-android"></i>
+                                <span>FRP Android 5-8</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fab fa-android"></i>
+                                <span>FRP Android 9-11</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fab fa-android"></i>
+                                <span>FRP Android 12-13</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fab fa-android"></i>
+                                <span>FRP Android 14+</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fab fa-samsung"></i>
+                                <span>Samsung FRP (Old)</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fab fa-samsung"></i>
+                                <span>Samsung FRP (New)</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fab fa-samsung"></i>
+                                <span>Samsung FRP (OneUI 5/6)</span>
+                            </button>
+                            <button class="action-btn info">
+                                <i class="fas fa-file-import"></i>
+                                <span>Read FRP Partition</span>
+                            </button>
+                            <button class="action-btn info">
+                                <i class="fas fa-file-export"></i>
+                                <span>Write FRP Partition</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-trash"></i>
+                                <span>Wipe FRP Data</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-eraser"></i>
+                                <span>Erase FRP (MTK)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon frp"><i class="fas fa-lock"></i></div>
+                            <h3>Screen Lock Removal</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-th"></i>
+                                <span>Remove Pattern Lock</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hashtag"></i>
+                                <span>Remove PIN Code</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-lock"></i>
+                                <span>Remove Password</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Remove Fingerprint</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-face-view"></i>
+                                <span>Remove Face Unlock</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-key"></i>
+                                <span>Remove All Locks</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon frp"><i class="fas fa-shield-alt"></i></div>
+                            <h3>Security Bypass</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Bypass Knox (Samsung)</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Bypass Find My Mobile</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Bypass Find My Device</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Disable Factory Reset Protect</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-user-secret"></i>
+                                <span>Secure Boot Bypass</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Repair Tab -->
+                <div class="tab-content" id="repair">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon repair"><i class="fas fa-barcode"></i></div>
+                            <h3>IMEI Repair</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-eye"></i>
+                                <span>Read IMEI</span>
+                            </button>
+                            <button class="action-btn primary">
+                                <i class="fas fa-edit"></i>
+                                <span>Write IMEI</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-copy"></i>
+                                <span>Repair IMEI (MTK)</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-copy"></i>
+                                <span>Repair IMEI (Qualcomm)</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-copy"></i>
+                                <span>Repair IMEI (Spreadtrum)</span>
+                            </button>
+                            <button class="action-btn info">
+                                <i class="fas fa-random"></i>
+                                <span>Generate Random IMEI</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-clone"></i>
+                                <span>Clone IMEI</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-eraser"></i>
+                                <span>Erase IMEI</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-trash"></i>
+                                <span>Reset NVRAM</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon repair"><i class="fas fa-signal"></i></div>
+                            <h3>Network / Baseband Repair</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <span>Fix Baseband Unknown</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-sim-card"></i>
+                                <span>Repair NVRAM</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-id-card"></i>
+                                <span>Rebuild EFS</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-microchip"></i>
+                                <span>Reset Modem</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-signal"></i>
+                                <span>Fix No Service</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-wifi"></i>
+                                <span>Repair WiFi MAC</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bluetooth"></i>
+                                <span>Repair Bluetooth</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-gps"></i>
+                                <span>Repair GPS</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon repair"><i class="fas fa-first-aid"></i></div>
+                            <h3>System Repair</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Fix Bootloop</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-undo"></i>
+                                <span>Restore Stock Recovery</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-undo"></i>
+                                <span>Restore Stock Boot</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bug"></i>
+                                <span>Fix Soft Brick</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bug"></i>
+                                <span>Fix Hard Brick</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-power-off"></i>
+                                <span>Fix Dead Boot</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-power-off"></i>
+                                <span>Hard Reset</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Format Data / Factory Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon repair"><i class="fas fa-battery-full"></i></div>
+                            <h3>Battery & Power Repair</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-battery-full"></i>
+                                <span>Battery Calibration</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-battery-half"></i>
+                                <span>Reset Battery Stats</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-plug"></i>
+                                <span>Fix Charging Issue</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bolt"></i>
+                                <span>Reset Power IC</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Read/Write Tab -->
+                <div class="tab-content" id="read">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon read"><i class="fas fa-database"></i></div>
+                            <h3>Read Information</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Read Phone Info</span>
+                            </button>
+                            <button class="action-btn primary">
+                                <i class="fas fa-microchip"></i>
+                                <span>Read CPU Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-memory"></i>
+                                <span>Read RAM Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Storage Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-barcode"></i>
+                                <span>Read IMEI / MEID</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-sim-card"></i>
+                                <span>Read SIM Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-battery-full"></i>
+                                <span>Read Battery Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-camera"></i>
+                                <span>Read Camera Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Read Sensor Info</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Read Security Patch</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fab fa-android"></i>
+                                <span>Read Android Version</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Read Build Prop</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon read"><i class="fas fa-download"></i></div>
+                            <h3>Read / Dump Partitions</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Boot Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Recovery Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read System Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Vendor Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Persist Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Factory Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Protect Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read FRP Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read NVRAM Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read EFS Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read Modem Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read DSP Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Read All Partitions</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon read"><i class="fas fa-upload"></i></div>
+                            <h3>Write Partitions</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Boot Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Recovery Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write System Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Vendor Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Persist Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Factory Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Protect Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write FRP Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write NVRAM Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write EFS Partition</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-hdd"></i>
+                                <span>Write Preloader (Risk!)</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Erase Partition</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Tab -->
+                <div class="tab-content" id="advanced">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-terminal"></i></div>
+                            <h3>Command Line Tools</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-terminal"></i>
+                                <span>Open ADB Shell</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-laptop-code"></i>
+                                <span>Fastboot Commands</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-microchip"></i>
+                                <span>EDL Commands</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Run Custom Script</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-code"></i>
+                                <span>Load Script File</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-save"></i>
+                                <span>Save Command History</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-database"></i></div>
+                            <h3>Partition Manager</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-list"></i>
+                                <span>List All Partitions</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-table"></i>
+                                <span>View Partition Table</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Partition Details</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-compress-arrows-alt"></i>
+                                <span>Resize Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-copy"></i>
+                                <span>Clone Partition</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-plus"></i>
+                                <span>Create Partition</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Delete Partition</span>
+                            </button>
+                            <button class="action-btn danger">
+                                <i class="fas fa-eraser"></i>
+                                <span>Wipe Partition</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-cogs"></i></div>
+                            <h3>Engineering Mode</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Device Engineering Mode</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-wrench"></i>
+                                <span>MTK Engineering Mode</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-wrench"></i>
+                                <span>Qualcomm Engineering Mode</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-battery-full"></i>
+                                <span>Battery Calibration</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-palette"></i>
+                                <span>Display / LCD Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Audio / Speaker Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-camera"></i>
+                                <span>Camera Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-wifi"></i>
+                                <span>WiFi Calibration</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bluetooth"></i>
+                                <span>Bluetooth Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-gps"></i>
+                                <span>GPS / GNSS Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-signal"></i>
+                                <span>RF / Network Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Sensor Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-vibration"></i>
+                                <span>Vibration Test</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>LED / Flash Test</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-box"></i></div>
+                            <h3>Customization & Modding</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-magic"></i>
+                                <span>Change Boot Logo</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-paint-brush"></i>
+                                <span>Install Custom Theme</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-font"></i>
+                                <span>Change System Font</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-music"></i>
+                                <span>Custom Boot Animation</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-music"></i>
+                                <span>Custom Notification Sounds</span>
+                            </button>
+                            <button class="action-btn success">
+                                <i class="fas fa-robot"></i>
+                                <span>Root Device (Magisk)</span>
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Unroot Device</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-box"></i>
+                                <span>Install Custom ROM</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-box"></i>
+                                <span>Install TWRP Recovery</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-box"></i>
+                                <span>Install GApps</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-trash"></i>
+                                <span>Remove Bloatware</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-save"></i>
+                                <span>Backup EFS / NVRAM</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-upload"></i>
+                                <span>Restore EFS / NVRAM</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Tab -->
+                <div class="tab-content" id="tools">
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-toolbox"></i></div>
+                            <h3>Utility Tools</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn primary">
+                                <i class="fas fa-file-download"></i>
+                                <span>Firmware Downloader</span>
+                            </button>
+                            <button class="action-btn primary">
+                                <i class="fas fa-calculator"></i>
+                                <span>MI Account Calculator</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-database"></i>
+                                <span>EDL Payload Manager</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-archive"></i>
+                                <span>Firmware Extractor</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file"></i>
+                                <span>Scatter File Editor</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-file-code"></i>
+                                <span>XML Parser</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-calculator"></i>
+                                <span>CRC Calculator</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Unit Converter</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-plug"></i></div>
+                            <h3>Connection Tools</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-search"></i>
+                                <span>Detect Device</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-redo"></i>
+                                <span>Reboot to Recovery</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-forward"></i>
+                                <span>Reboot to Fastboot</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-microchip"></i>
+                                <span>Reboot to EDL / 9008</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-power-off"></i>
+                                <span>Reboot to Bootloader</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-sync"></i>
+                                <span>Reboot System</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-plug"></i>
+                                <span>Disconnect Device</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-battery-full"></i>
+                                <span>Force Charge Mode</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-cog"></i></div>
+                            <h3>Settings & Config</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-cog"></i>
+                                <span>Tool Settings</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-folder"></i>
+                                <span>Set Work Directory</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Download Settings</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-plug"></i>
+                                <span>Connection Settings</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-key"></i>
+                                <span>License Management</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-user"></i>
+                                <span>Account Settings</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-language"></i>
+                                <span>Language Settings</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-palette"></i>
+                                <span>Theme Settings</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="function-group">
+                        <div class="group-header">
+                            <div class="group-icon advanced"><i class="fas fa-question-circle"></i></div>
+                            <h3>Help & Support</h3>
+                        </div>
+                        <div class="button-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-book"></i>
+                                <span>User Guide</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-video"></i>
+                                <span>Video Tutorials</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-comments"></i>
+                                <span>Community Forum</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-envelope"></i>
+                                <span>Contact Support</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-bug"></i>
+                                <span>Report Bug</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-star"></i>
+                                <span>Request Feature</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-info-circle"></i>
+                                <span>About AXIOM Flasher</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-history"></i>
+                                <span>Check for Updates</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel -->
+        <aside class="right-panel">
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3><i class="fas fa-bolt"></i> Quick Operations</h3>
+                <div class="quick-btn-grid">
+                    <button class="quick-btn primary">
+                        <i class="fas fa-plug"></i>
+                        <span>Connect</span>
+                    </button>
+                    <button class="quick-btn">
+                        <i class="fas fa-redo"></i>
+                        <span>Recovery</span>
+                    </button>
+                    <button class="quick-btn">
+                        <i class="fas fa-forward"></i>
+                        <span>Fastboot</span>
+                    </button>
+                    <button class="quick-btn">
+                        <i class="fas fa-microchip"></i>
+                        <span>EDL Mode</span>
+                    </button>
+                    <button class="quick-btn">
+                        <i class="fas fa-sync"></i>
+                        <span>Reboot</span>
+                    </button>
+                    <button class="quick-btn">
+                        <i class="fas fa-power-off"></i>
+                        <span>Power Off</span>
+                    </button>
+                    <button class="quick-btn warning">
+                        <i class="fas fa-unlock-alt"></i>
+                        <span>Unlock BL</span>
+                    </button>
+                    <button class="quick-btn danger">
+                        <i class="fas fa-trash"></i>
+                        <span>Format</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-title"><i class="fas fa-spinner"></i> Operation Progress</span>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-status" id="progressStatus">Ready for operations</div>
+            </div>
+
+            <!-- Console -->
+            <div class="console-panel">
+                <div class="console-header">
+                    <span class="console-title"><i class="fas fa-terminal"></i> Console Output</span>
+                    <div class="console-actions">
+                        <button class="console-btn" onclick="clearConsole()">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                        <button class="console-btn" onclick="saveLog()">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                        <button class="console-btn" onclick="exportLog()">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="console-output" id="consoleOutput">
+                    <div class="log-entry system">
+                        <span class="log-time">[10:30:00]</span>
+                        <i class="fas fa-bolt"></i> AXIOM Flasher Tool v3.5.2 initialized
+                    </div>
+                    <div class="log-entry info">
+                        <span class="log-time">[10:30:01]</span>
+                        <i class="fas fa-search"></i> Scanning for connected devices...
+                    </div>
+                    <div class="log-entry system">
+                        <span class="log-time">[10:30:02]</span>
+                        <i class="fas fa-check-circle"></i> All systems ready - Waiting for device
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Bottom Info Bar -->
+    <div class="bottom-info">
+        <div class="bottom-info-left">
+            <div class="info-item">
+                <i class="fas fa-microchip"></i>
+                <span>Drivers: <span class="info-badge green">Installed</span></span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-plug"></i>
+                <span>ADB: <span class="info-badge green">Active</span></span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-forward"></i>
+                <span>Fastboot: <span class="info-badge green">Active</span></span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-microchip"></i>
+                <span>EDL: <span class="info-badge orange">Auth Required</span></span>
+            </div>
+        </div>
+        <div class="bottom-info-right">
+            <div class="info-badge">Build 2026.03.11</div>
+            <div class="info-badge green">Premium License</div>
+        </div>
+    </div>
+
+    <script>
+        // Create background particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+                
+                addLog('system', `<i class="fas fa-folder-open"></i> Switched to ${btn.dataset.tab.toUpperCase()} tab`);
+            });
+        });
+
+        // Brand category tabs
+        document.querySelectorAll('.brand-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.brand-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const category = tab.dataset.category;
+                addLog('info', `<i class="fas fa-filter"></i> Filtered by: ${category.toUpperCase()}`);
+            });
+        });
+
+        // Brand selection
+        document.querySelectorAll('.brand-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.brand-item').forEach(b => b.classList.remove('active'));
+                item.classList.add('active');
+                
+                const brandName = item.querySelector('span').textContent;
+                const count = item.querySelector('.model-count').textContent;
+                addLog('info', `<i class="fas fa-mobile-alt"></i> Selected: ${brandName} (${count} models)`);
+            });
+        });
+
+        // Console functions
+        function addLog(type, message) {
+            const consoleOutput = document.getElementById('consoleOutput');
+            const now = new Date();
+            const time = `[${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}]`;
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            logEntry.innerHTML = `<span class="log-time">${time}</span>${message}`;
+            
+            consoleOutput.appendChild(logEntry);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        function clearConsole() {
+            document.getElementById('consoleOutput').innerHTML = '';
+            addLog('system', '<i class="fas fa-trash"></i> Console cleared');
+        }
+
+        function saveLog() {
+            addLog('success', '<i class="fas fa-save"></i> Log saved successfully');
+        }
+
+        function exportLog() {
+            addLog('info', '<i class="fas fa-file-export"></i> Exporting log to file...');
+            setTimeout(() => {
+                addLog('success', '<i class="fas fa-check"></i> Log exported to logs/export_' + new Date().toISOString().slice(0,10) + '.txt');
+            }, 500);
+        }
+
+        // Simulate device connection
+        function simulateConnection() {
+            const statusIndicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            
+            setTimeout(() => {
+                statusIndicator.classList.add('connected');
+                statusText.textContent = 'Xiaomi Redmi Note 12 Pro';
+                
+                document.getElementById('deviceModel').textContent = 'Redmi Note 12 Pro';
+                document.getElementById('processor').textContent = 'Dimensity 1080';
+                document.getElementById('memory').textContent = '8 GB';
+                document.getElementById('storage').textContent = '256 GB';
+                document.getElementById('battery').textContent = '87%';
+                document.getElementById('connectMode').textContent = 'Fastboot';
+                
+                addLog('success', '<i class="fas fa-plug"></i> Device connected: Xiaomi Redmi Note 12 Pro 5G');
+                addLog('info', '<i class="fas fa-info-circle"></i> Mode: Fastboot | CPU: MediaTek Dimensity 1080');
+                addLog('system', '<i class="fas fa-check-circle"></i> Device ready for operations');
+            }, 2000);
+        }
+
+        // Simulate progress
+        function simulateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressStatus = document.getElementById('progressStatus');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    progressStatus.textContent = '✓ Operation completed successfully';
+                    progressStatus.style.color = '#43e97b';
+                    addLog('success', '<i class="fas fa-check-circle"></i> Operation completed successfully');
+                } else {
+                    progressStatus.textContent = '⚡ Processing... ' + Math.round(progress) + '%';
+                    progressStatus.style.color = '#a0a0b0';
+                }
+                
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress) + '%';
+            }, 150);
+        }
+
+        // Button click effects with ripple
+        document.querySelectorAll('.action-btn, .quick-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const actionName = btn.querySelector('span')?.textContent || btn.textContent.trim();
+                addLog('info', `<i class="fas fa-play"></i> Action: ${actionName}`);
+                
+                // Simulate progress for action buttons
+                if (btn.classList.contains('action-btn')) {
+                    simulateProgress();
+                }
+            });
+        });
+
+        // Initialize
+        createParticles();
+        simulateConnection();
+    </script>
+</body>
+</html>

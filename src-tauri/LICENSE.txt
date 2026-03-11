@@ -1,0 +1,20 @@
+END USER LICENSE AGREEMENT (EULA)
+
+AXIOM TOOLS STUDIO - v2.7.0 Enterprise
+
+NOTICE TO USER: PLEASE READ THIS AGREEMENT CAREFULLY. BY INSTALLING OR USING ALL OR ANY PORTION OF THE SOFTWARE YOU ACCEPT ALL THE TERMS AND CONDITIONS OF THIS AGREEMENT. 
+
+1. GRANT OF LICENSE. Axiom Engineering ("Axiom") grants you a non-exclusive license to use the Axiom Tools Studio ("Software") strictly for forensic, diagnostic, and authorized device recovery operations.
+
+2. CLOUD INTELLIGENCE & TELEMETRY. By using the Software, you agree to connect to the Axiom Cloud Infrastructure. Your hardware signatures and IP addresses may be logged for license verification and security anti-piracy measures.
+
+3. PROHIBITED USES. You may NOT:
+   (a) Reverse engineer, decompile, or disassemble the Software.
+   (b) Distribute, rent, or lease the Software or your Cloud License Key.
+   (c) Use the Software for illegal bypassing, unauthorized unlocking of stolen devices, or malicious activities.
+
+4. DISCLAIMER OF WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. AXIOM ENGINEERING SHALL NOT BE HELD LIABLE FOR ANY BRICKED DEVICES, DATA LOSS, OR HARDWARE DAMAGE RESULTING FROM THE USE OF THIS SOFTWARE TIER.
+
+5. TERMINATION. Your license will terminate automatically if you fail to comply with any limitations described above. Axiom reserves the right to remotely revoke your Cloud License Key via Supabase without prior notice if fraudulent activity is detected.
+
+© 2026 Axiom Engineering Team. All rights reserved.

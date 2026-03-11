@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Tools - Diagnostic Test</title>
+    <style>
+        body {
+            background: #0a0b10;
+            color: #e3e8f0;
+            font-family: 'Space Grotesk', sans-serif;
+            padding: 20px;
+        }
+        .test-card {
+            background: #141926;
+            border: 1px solid #222836;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #00b7ff, #0087ce);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+        }
+        button:hover {
+            transform: translateY(-1px);
+        }
+        .log {
+            background: #0d1117;
+            border: 1px solid #222836;
+            border-radius: 6px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .log-entry { margin: 5px 0; }
+        .log-info { color: #00d5ff; }
+        .log-ok { color: #38d77a; }
+        .log-error { color: #ff5f52; }
+        .status { padding: 5px 10px; border-radius: 4px; display: inline-block; margin: 5px 0; }
+        .status-ok { background: rgba(56, 215, 122, 0.2); color: #38d77a; }
+        .status-error { background: rgba(255, 95, 82, 0.2); color: #ff5f52; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Axiom Tools - Diagnostic Test</h1>
+    
+    <div class="test-card">
+        <h2>Tauri Bridge Status</h2>
+        <div id="bridgeStatus">Testing...</div>
+    </div>
+    
+    <div class="test-card">
+        <h2>Test Commands</h2>
+        <div id="buttons" style="display:none;">
+            <button id="btnHwid">Test generate_hwid</button>
+            <button id="btnScan">Test manual_scan</button>
+            <button id="btnMtk">Test mtk_bypass</button>
+            <button id="btnQuick">Run Quick Test</button>
+            <button id="btnClear" style="background: #ff5f52;">Clear Log</button>
+        </div>
+        <div id="loading">Loading Tauri API...</div>
+    </div>
+    
+    <div class="test-card">
+        <h2>Device Detection</h2>
+        <div id="deviceStatus">Not tested</div>
+    </div>
+    
+    <div class="log" id="log"></div>
+    
+    <script type="module">
+        import { invoke } from '@tauri-apps/api/core';
+        import { listen } from '@tauri-apps/api/event';
+        
+        function log(level, message) {
+            const logEl = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${level}`;
+            entry.textContent = `[${time}] ${message}`;
+            logEl.appendChild(entry);
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(`[${level}]`, message);
+        }
+        
+        // Test functions
+        async function testGenerateHwid() {
+            try {
+                log('info', 'Calling generate_hwid...');
+                const result = await invoke('generate_hwid');
+                log('ok', `HWID: ${result}`);
+            } catch (err) {
+                log('error', `generate_hwid failed: ${err}`);
+            }
+        }
+        
+        async function testManualScan() {
+            try {
+                log('info', 'Calling manual_scan...');
+                const result = await invoke('manual_scan');
+                log('ok', `Scan result: ${JSON.stringify(result)}`);
+                
+                // Update device status
+                const deviceStatus = document.getElementById('deviceStatus');
+                if (result && result.length > 0) {
+                    deviceStatus.innerHTML = `<span class="status status-ok">✅ ${result.length} device(s) detected</span>`;
+                } else {
+                    deviceStatus.innerHTML = `<span class="status status-error">⚠️ No devices detected</span>`;
+                }
+            } catch (err) {
+                log('error', `manual_scan failed: ${err}`);
+            }
+        }
+        
+        async function testMtkBypass() {
+            try {
+                log('info', 'Calling mtk_bypass...');
+                const result = await invoke('mtk_bypass');
+                log('ok', `MTK Bypass: ${result}`);
+            } catch (err) {
+                log('error', `mtk_bypass failed: ${err}`);
+            }
+        }
+        
+        async function testQuickTest() {
+            try {
+                log('info', 'Calling run_quick_test...');
+                const result = await invoke('run_quick_test');
+                log('ok', `Quick Test: ${result}`);
+            } catch (err) {
+                log('error', `run_quick_test failed: ${err}`);
+            }
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+            log('info', 'Log cleared');
+        }
+        
+        // Setup button listeners
+        document.getElementById('btnHwid').addEventListener('click', testGenerateHwid);
+        document.getElementById('btnScan').addEventListener('click', testManualScan);
+        document.getElementById('btnMtk').addEventListener('click', testMtkBypass);
+        document.getElementById('btnQuick').addEventListener('click', testQuickTest);
+        document.getElementById('btnClear').addEventListener('click', clearLog);
+        
+        // Test Tauri bridge on load
+        (async () => {
+            try {
+                log('info', 'Initializing Tauri bridge...');
+                await invoke('generate_hwid');
+                document.getElementById('bridgeStatus').innerHTML = 
+                    '<span class="status status-ok">✅ Tauri Bridge Connected</span>';
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('buttons').style.display = 'block';
+                log('ok', 'Tauri bridge initialized successfully');
+                
+                // Auto-run quick test
+                setTimeout(testQuickTest, 500);
+            } catch (err) {
+                document.getElementById('bridgeStatus').innerHTML = 
+                    '<span class="status status-error">❌ Tauri Bridge Failed</span>';
+                document.getElementById('loading').innerHTML = 
+                    `<span class="status status-error">Error: ${err}</span>`;
+                log('error', `Tauri bridge initialization failed: ${err}`);
+            }
+        })();
+        
+        // Listen for events
+        listen('hardware-update', (event) => {
+            log('info', `Hardware update: ${JSON.stringify(event.payload)}`);
+        });
+        
+        listen('op-progress', (event) => {
+            log(event.payload.level, `${event.payload.message} (${event.payload.progress}%)`);
+        });
+        
+        log('info', 'Diagnostic page loaded');
+    </script>
+</body>
+</html>
